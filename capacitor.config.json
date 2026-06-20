@@ -1,0 +1,28 @@
+{
+  "appId": "com.studymate.ai",
+  "appName": "StudyMate AI",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "launchAutoHide": true,
+      "backgroundColor": "#faf6ef",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "iosSpinnerStyle": "small",
+      "spinnerColor": "#1a1207"
+    },
+    "StatusBar": {
+      "style": "Dark",
+      "backgroundColor": "#1a1207"
+    }
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "ios": {
+    "contentInset": "automatic"
+  }
+}

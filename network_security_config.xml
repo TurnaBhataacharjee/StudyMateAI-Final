@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  android/app/src/main/res/xml/network_security_config.xml
+
+  Allows the app to reach Firebase and Groq over HTTPS.
+  Place this file at the path shown above AFTER running:
+    npx cap add android
+-->
+<network-security-config>
+  <domain-config cleartextTrafficPermitted="false">
+    <!-- Firebase -->
+    <domain includeSubdomains="true">firebaseapp.com</domain>
+    <domain includeSubdomains="true">firebase.google.com</domain>
+    <domain includeSubdomains="true">firestore.googleapis.com</domain>
+    <domain includeSubdomains="true">storage.googleapis.com</domain>
+    <!-- Groq AI -->
+    <domain includeSubdomains="true">api.groq.com</domain>
+
+    <!-- Groq AI -->
+
+<!-- Hugging Face -->
+<domain includeSubdomains="true">huggingface.co</domain>
+<domain includeSubdomains="true">api-inference.huggingface.co</domain>
+    <!-- Google Auth -->
+    <domain includeSubdomains="true">accounts.google.com</domain>
+    <domain includeSubdomains="true">googleapis.com</domain>
+  </domain-config>
+  <base-config cleartextTrafficPermitted="false" />
+</network-security-config>
