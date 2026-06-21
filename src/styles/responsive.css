@@ -1,0 +1,177 @@
+/* ============================================================
+   StudyMate AI — Responsive Styles
+   src/styles/responsive.css
+   Imported via globals.css: @import './responsive.css';
+
+   Breakpoints:
+     1024px  → tablet landscape
+      900px  → AI panel collapse
+      768px  → tablet portrait / large phone
+      767px  → mobile threshold (bottom tab bar on)
+      640px  → mid phone
+      480px  → small phone
+      360px  → very small phone
+   ============================================================ */
+
+
+/* ── NAVBAR (desktop only — mobile handled in Layout.css) ────── */
+@media (max-width: 1024px) {
+  .navbar { padding: 0 var(--space-md); gap: var(--space-md); }
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 0 12px; gap: 8px; }
+  .navbar-brand span { font-size: 15px; }
+  .nav-link { padding: 7px 10px; }
+  .nav-link span { display: none; }
+  .user-info { display: none; }
+  .user-email { display: none; }
+}
+
+
+/* ── PAGE WRAP ───────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .page-wrap { padding: var(--space-lg) var(--space-lg); }
+}
+
+@media (max-width: 767px) {
+  /* Account for fixed bottom tab bar (60px) + breathing room */
+  .page-wrap { padding: var(--space-md) var(--space-md) 76px; }
+}
+
+@media (max-width: 480px) {
+  .page-wrap { padding: 80px 12px 96px; }
+}
+
+
+/* ── AUTH PAGE ───────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-left { padding: var(--space-lg); min-height: auto; }
+  .auth-headline h1 { font-size: 28px; }
+}
+
+@media (max-width: 480px) {
+  .auth-left { padding: var(--space-md); }
+  .auth-right { padding: var(--space-md); }
+  .auth-card { max-width: 100%; }
+  .auth-headline h1 { font-size: 24px; }
+  .auth-card-header h2 { font-size: 22px; }
+}
+
+
+/* ── LIBRARY PAGE ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .library-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .library-header h1 { font-size: 24px; }
+  .library-search-wrap { max-width: 100%; }
+  .book-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .book-cover { height: 120px; }
+  .book-title { font-size: 13px; }
+  .upload-zone { padding: var(--space-md); }
+}
+
+@media (max-width: 480px) {
+  .library-header h1 { font-size: 20px; }
+  .book-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .book-cover { height: 110px; }
+  .book-info { padding: 10px 10px 8px; }
+  .book-actions { padding: 0 10px 10px; gap: 6px; }
+  .book-open-btn { font-size: 12px; padding: 6px; }
+  .book-delete-btn { width: 30px; height: 30px; }
+}
+
+@media (max-width: 360px) {
+  .book-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ── READER PAGE ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .reader-topbar { gap: 8px; padding: 0 10px; }
+  .reader-sidebar { width: 280px; }
+}
+
+@media (max-width: 768px) {
+  .reader-topbar { height: auto; min-height: 48px; flex-wrap: wrap; padding: 8px 10px; gap: 6px; }
+  .reader-title  { font-size: 13px; max-width: 160px; }
+  .reader-toolbar { width: 100%; justify-content: flex-end; border-top: 1px solid rgba(26,18,7,0.06); padding-top: 6px; gap: 4px; }
+  .color-picker  { padding: 4px 6px; gap: 4px; }
+  .color-dot     { width: 16px; height: 16px; }
+  .tool-btn      { width: 30px; height: 30px; }
+  .zoom-controls { padding: 3px 5px; font-size: 11px; }
+  .zoom-controls button { width: 20px; height: 20px; }
+  .zoom-controls span   { min-width: 32px; padding: 0 4px; }
+  .page-nav      { padding: 5px 10px; gap: 8px; }
+  .nav-btn       { width: 28px; height: 28px; }
+  .reader-body   { flex-direction: column; }
+  .reader-sidebar { width: 100%; height: 50vh; border-left: none; border-top: 1.5px solid rgba(26,18,7,0.08); box-shadow: 0 -4px 20px rgba(26,18,7,0.1); flex-shrink: 0; }
+  .reader-viewer.narrow { flex: 1; }
+  .pdf-loading,
+  .pdf-error { width: 100%; max-width: 100%; height: 400px; }
+}
+
+@media (max-width: 480px) {
+  .reader-topbar { padding: 6px 8px; }
+  .reader-back   { padding: 5px 8px; font-size: 12px; }
+  .reader-title  { max-width: 100px; font-size: 12px; }
+  .color-dot     { width: 14px; height: 14px; }
+  .reader-sidebar  { height: 45vh; }
+  .reader-viewer   { padding: var(--space-md) var(--space-sm); gap: var(--space-sm); }
+  .page-counter input { width: 40px; font-size: 13px; }
+  .modal-card      { width: 95vw; padding: var(--space-md); }
+  .selection-popup { padding: 5px 6px; gap: 2px; }
+  .selection-popup button { width: 28px; height: 28px; }
+}
+
+
+/* ── AI CHAT PAGE ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .ai-page-layout { grid-template-columns: 1fr; height: auto; min-height: calc(100vh - 108px); }
+  .chat-panel { height: calc(100vh - 108px); min-height: 400px; }
+  .ai-right-panel { display: none; }
+}
+
+@media (max-width: 768px) {
+  .ai-page-layout { gap: 0; }
+  .chat-header { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
+  .chat-header-left h2 { font-size: 14px; }
+  .chat-header-actions { gap: 6px; }
+  .book-select { max-width: 140px; font-size: 12px; padding: 6px 8px; }
+  .chat-messages { padding: 14px; }
+  .message-bubble { max-width: 85%; }
+}
+/* Note: <=767px mobile uses position:fixed in AI.css — do not add height rules here */
+
+
+/* ── AI SIDEBAR (inside Reader) ──────────────────────────────── */
+@media (max-width: 768px) {
+  .ai-sidebar {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 100%;
+    z-index: 60;
+  }
+}
+
+
+/* ── TOUCH & iOS IMPROVEMENTS ────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Prevent iOS zoom on input focus — must be 16px or larger */
+  input, textarea, select { font-size: 16px !important; }
+  .btn-amber, .btn-primary, .btn-secondary { padding: 10px 18px; }
+  .quick-prompt  { min-height: 36px; }
+  .highlight-actions button { width: 28px; height: 28px; }
+  .sidebar-close { width: 32px; height: 32px; }
+  .sidebar-tabs button { padding: 6px 12px; }
+}
+
+
+/* ── UTILITY CLASSES ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .hide-mobile { display: none !important; }
+}
+
+@media (min-width: 641px) {
+  .show-mobile-only { display: none !important; }
+}

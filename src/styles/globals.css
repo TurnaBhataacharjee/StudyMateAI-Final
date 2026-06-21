@@ -1,0 +1,968 @@
+/* Add these lines to the TOP of your existing src/styles/globals.css */
+/* ── Safe-area CSS variables (iPhone notch + Android status bar) ── */
+
+:root {
+  --sat: env(safe-area-inset-top);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+  --sar: env(safe-area-inset-right);
+}
+
+/* Ensure the app fills the full screen on mobile including safe areas */
+html, body, #root {
+  height: 100%;
+  overscroll-behavior: none; /* Prevents pull-to-refresh on Android */
+}
+
+/* Push the top navbar below the status bar on native */
+.navbar,
+.mobile-header {
+  padding-top: max(var(--sat), 0px);
+}
+
+/* Push the bottom tab bar above the home indicator */
+.bottom-tab-bar {
+  padding-bottom: max(var(--sab), 8px);
+}
+
+/* ── NOTE: paste the above BEFORE your existing :root block ─────── */
+/* ── Everything below is already in your globals.css — do not duplicate ── */
+
+/* ===========================
+   StudyMate AI - Global Styles
+   Design: Warm Scholar Aesthetic
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import './responsive.css';
+
+:root {
+  /* Color Palette */
+  --ink: #1a1207;
+  --parchment: #faf6ef;
+  --warm-white: #fff9f0;
+  --amber: #e8a430;
+  --amber-light: #fdefc8;
+  --amber-dark: #b07a1a;
+  --sage: #4a7c59;
+  --sage-light: #d4ead9;
+  --coral: #d95f3b;
+  --coral-light: #fce8e1;
+  --slate: #3d4f5c;
+  --slate-light: #e8edf0;
+  --highlight-yellow: rgba(255, 220, 50, 0.45);
+  --highlight-blue: rgba(80, 160, 220, 0.35);
+  --highlight-pink: rgba(220, 80, 120, 0.3);
+  --highlight-green: rgba(60, 180, 100, 0.35);
+
+  /* Typography */
+  --font-display: 'Lora', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 4px rgba(26,18,7,0.08);
+  --shadow-md: 0 4px 16px rgba(26,18,7,0.12);
+  --shadow-lg: 0 8px 32px rgba(26,18,7,0.16);
+  --shadow-book: 4px 4px 20px rgba(26,18,7,0.2), -1px 0 6px rgba(26,18,7,0.06);
+
+  /* Borders */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--parchment);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+}
+
+input, textarea {
+  font-family: var(--font-body);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(26,18,7,0.18); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(26,18,7,0.32); }
+
+/* Utility classes */
+.text-amber { color: var(--amber-dark); }
+.text-sage { color: var(--sage); }
+.text-coral { color: var(--coral); }
+.text-muted { color: rgba(26,18,7,0.45); }
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--warm-white);
+  padding: 10px 22px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover {
+  background: var(--slate);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: var(--warm-white);
+  color: var(--ink);
+  padding: 10px 22px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1.5px solid rgba(26,18,7,0.14);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-secondary:hover {
+  border-color: var(--amber);
+  background: var(--amber-light);
+}
+
+.btn-amber {
+  background: var(--amber);
+  color: var(--ink);
+  padding: 10px 22px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-amber:hover {
+  background: var(--amber-dark);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.card {
+  background: var(--warm-white);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid rgba(26,18,7,0.06);
+  box-shadow: var(--shadow-sm);
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid rgba(26,18,7,0.12);
+  border-top-color: var(--amber);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+body.dark {
+  --ink: #f0e8d8;
+  --parchment: #1a1612;
+  --warm-white: #221e18;
+  --amber-light: rgba(232,164,48,0.15);
+  --amber-dark: #f0b840;
+  --sage-light: rgba(74,124,89,0.2);
+  --coral-light: rgba(217,95,59,0.15);
+  background-color: var(--parchment);
+  color: var(--ink);
+}
+
+body.dark .navbar,
+body.dark .chat-panel,
+body.dark .reader-topbar,
+body.dark .reader-sidebar,
+body.dark .user-dropdown { background: var(--warm-white); border-color: rgba(240,232,216,0.08); }
+
+body.dark .card,
+body.dark .book-card,
+body.dark .note-card,
+body.dark .quiz-card,
+body.dark .fc-setup,
+body.dark .quiz-setup { background: var(--warm-white); border-color: rgba(240,232,216,0.08); }
+
+body.dark input,
+body.dark textarea,
+body.dark select { background: #2a2318 !important; color: var(--ink) !important; border-color: rgba(240,232,216,0.12) !important; }
+
+body.dark .message.assistant .message-content { background: #2a2318; }
+body.dark .flashcard-front { background: var(--warm-white); }
+/* Dark mode navbar fixes */
+body.dark .nav-link {
+  color: rgba(240,232,216,0.6);
+}
+
+body.dark .nav-link.active {
+  color: var(--amber-dark);
+  background: rgba(232,164,48,0.15);
+}
+
+body.dark .nav-link:hover {
+  color: var(--amber-dark);
+  background: rgba(232,164,48,0.15);
+}
+
+body.dark .navbar-brand {
+  color: var(--warm-white);
+}
+
+body.dark .user-name {
+  color: var(--warm-white);
+}
+
+body.dark .user-email {
+  color: rgba(240,232,216,0.45);
+}
+
+body.dark .dark-toggle {
+  color: rgba(240,232,216,0.6);
+  border-color: rgba(240,232,216,0.15);
+}
+
+body.dark .dark-toggle:hover {
+  background: rgba(232,164,48,0.15);
+  color: var(--amber-dark);
+}
+
+body.dark .chevron {
+  color: rgba(240,232,216,0.4);
+}
+body.dark .navbar-brand {
+  color: #f0e8d8 !important;
+}
+
+body.dark .navbar-brand span {
+  color: #f0e8d8 !important;
+}
+
+body.dark .user-name {
+  color: #f0e8d8 !important;
+}
+
+body.dark .user-email {
+  color: rgba(240,232,216,0.5) !important;
+}
+
+body.dark .navbar {
+  background: #221e18 !important;
+  border-color: rgba(240,232,216,0.08) !important;
+}
+/* ── Dark mode Library fixes ── */
+body.dark .upload-zone {
+  background: #221e18 !important;
+  border-color: rgba(240,232,216,0.15) !important;
+}
+
+body.dark .upload-text strong {
+  color: rgba(240,232,216,0.85) !important;
+}
+
+body.dark .upload-text span {
+  color: rgba(240,232,216,0.4) !important;
+}
+
+body.dark .upload-icon {
+  background: rgba(232,164,48,0.15) !important;
+  color: var(--amber-dark) !important;
+}
+
+body.dark .library-search-wrap {
+  background: transparent !important;
+}
+
+body.dark .library-search {
+  background: #221e18 !important;
+  color: rgba(240,232,216,0.85) !important;
+  border-color: rgba(240,232,216,0.12) !important;
+}
+
+body.dark .library-search::placeholder {
+  color: rgba(240,232,216,0.3) !important;
+}
+
+body.dark .search-icon {
+  color: rgba(240,232,216,0.35) !important;
+}
+
+body.dark .book-card {
+  background: #221e18 !important;
+  border-color: rgba(240,232,216,0.08) !important;
+}
+
+body.dark .book-title {
+  color: rgba(240,232,216,0.9) !important;
+}
+
+body.dark .book-meta {
+  color: rgba(240,232,216,0.4) !important;
+}
+
+body.dark .book-progress {
+  color: #6aaa7a !important;
+}
+
+body.dark .book-open-btn {
+  background: rgba(232,164,48,0.15) !important;
+  color: var(--amber-dark) !important;
+}
+
+body.dark .book-delete-btn {
+  border-color: rgba(240,232,216,0.1) !important;
+  color: rgba(240,232,216,0.3) !important;
+}
+
+body.dark .book-delete-btn:hover {
+  background: rgba(217,95,59,0.2) !important;
+  color: #e07050 !important;
+}
+
+body.dark .library-header h1 {
+  color: rgba(240,232,216,0.9) !important;
+}
+
+body.dark .library-header p {
+  color: rgba(240,232,216,0.4) !important;
+}
+/* ── Dark mode AI Assistant fixes ── */
+body.dark .chat-panel {
+  background: #221e18 !important;
+  border-color: rgba(240,232,216,0.08) !important;
+}
+
+body.dark .chat-header {
+  border-color: rgba(240,232,216,0.08) !important;
+}
+
+body.dark .chat-header-left h2 {
+  color: rgba(240,232,216,0.9) !important;
+}
+
+body.dark .chat-header-left p {
+  color: rgba(240,232,216,0.4) !important;
+}
+
+body.dark .book-select {
+  background: #2a2318 !important;
+  color: rgba(240,232,216,0.8) !important;
+  border-color: rgba(240,232,216,0.12) !important;
+}
+
+body.dark .chat-input {
+  background: #2a2318 !important;
+  color: rgba(240,232,216,0.85) !important;
+  border-color: rgba(240,232,216,0.12) !important;
+}
+
+body.dark .chat-input::placeholder {
+  color: rgba(240,232,216,0.3) !important;
+}
+
+body.dark .chat-input-area {
+  border-color: rgba(240,232,216,0.08) !important;
+  background: #221e18 !important;
+}
+
+body.dark .image-upload-btn {
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.12) !important;
+  color: rgba(240,232,216,0.5) !important;
+}
+
+body.dark .message.assistant .message-content {
+  background: #2a2318 !important;
+  color: rgba(240,232,216,0.85) !important;
+}
+
+body.dark .message.user .message-content {
+  background: #3a3020 !important;
+}
+
+/* Right panel dark fixes */
+body.dark .ai-right-panel .card,
+body.dark .image-upload-card,
+body.dark .quick-prompts-section,
+body.dark .ai-history-section {
+  background: #221e18 !important;
+  border-color: rgba(240,232,216,0.08) !important;
+}
+
+body.dark .image-upload-card h3,
+body.dark .quick-prompts-section h3,
+body.dark .ai-history-section h3 {
+  color: rgba(240,232,216,0.4) !important;
+}
+
+body.dark .image-upload-card p,
+body.dark .image-upload-card ul li {
+  color: rgba(240,232,216,0.5) !important;
+}
+
+body.dark .image-drop-zone {
+  border-color: rgba(240,232,216,0.12) !important;
+  color: rgba(240,232,216,0.35) !important;
+}
+
+body.dark .image-drop-zone:hover {
+  background: rgba(232,164,48,0.1) !important;
+  border-color: var(--amber-dark) !important;
+  color: var(--amber-dark) !important;
+}
+
+body.dark .quick-prompt {
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.08) !important;
+  color: rgba(240,232,216,0.6) !important;
+}
+
+body.dark .quick-prompt:hover {
+  background: rgba(232,164,48,0.12) !important;
+  color: var(--amber-dark) !important;
+}
+
+body.dark .ai-history-entry:hover {
+  background: #2a2318 !important;
+}
+
+body.dark .ai-hist-q {
+  color: rgba(240,232,216,0.6) !important;
+}
+
+body.dark .ai-hist-book {
+  color: rgba(240,232,216,0.3) !important;
+}
+
+body.dark .ai-history-header button {
+  color: rgba(240,232,216,0.3) !important;
+}
+
+body.dark .typing-indicator span {
+  background: rgba(240,232,216,0.25) !important;
+}
+/* ── Dark mode user message fix ── */
+body.dark .message.user .message-content {
+  background: #4a3f28 !important;
+  color: rgba(240,232,216,0.95) !important;
+}
+
+body.dark .message.user .message-avatar {
+  background: #4a3f28 !important;
+  color: var(--amber-dark) !important;
+}
+
+body.dark .ai-hist-q {
+  color: rgba(240,232,216,0.7) !important;
+}
+
+body.dark .ai-history-section .card {
+  background: #221e18 !important;
+}
+/* ── Dark mode Reader topbar fixes ── */
+body.dark .reader-topbar {
+  background: #221e18 !important;
+  border-color: rgba(240,232,216,0.08) !important;
+}
+
+body.dark .reader-title {
+  color: rgba(240,232,216,0.9) !important;
+}
+
+body.dark .reader-back {
+  background: #2a2318 !important;
+  color: rgba(240,232,216,0.8) !important;
+  border-color: rgba(240,232,216,0.12) !important;
+}
+
+body.dark .reader-back:hover {
+  background: rgba(232,164,48,0.15) !important;
+  color: var(--amber-dark) !important;
+}
+
+body.dark .tool-btn {
+  color: rgba(240,232,216,0.6) !important;
+}
+
+body.dark .tool-btn:hover,
+body.dark .tool-btn.active {
+  background: rgba(232,164,48,0.15) !important;
+  color: var(--amber-dark) !important;
+}
+
+body.dark .color-picker {
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.08) !important;
+}
+
+body.dark .zoom-controls {
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.08) !important;
+  color: rgba(240,232,216,0.6) !important;
+}
+
+body.dark .zoom-controls button {
+  color: rgba(240,232,216,0.5) !important;
+}
+
+body.dark .zoom-controls button:hover {
+  background: rgba(232,164,48,0.15) !important;
+  color: var(--amber-dark) !important;
+}
+
+body.dark .page-nav {
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.1) !important;
+}
+
+body.dark .nav-btn {
+  color: rgba(240,232,216,0.7) !important;
+}
+
+body.dark .nav-btn:hover:not(:disabled) {
+  background: rgba(232,164,48,0.15) !important;
+  color: var(--amber-dark) !important;
+}
+
+body.dark .page-counter {
+  color: rgba(240,232,216,0.6) !important;
+}
+
+body.dark .page-counter input {
+  background: #1a1612 !important;
+  color: rgba(240,232,216,0.8) !important;
+  border-color: rgba(240,232,216,0.12) !important;
+}
+
+body.dark .reader-layout {
+  background: #2a2318 !important;
+}
+/* ── Dark mode translate language selector ── */
+body.dark .lang-select {
+  color: rgba(240,232,216,0.85) !important;
+  background: #2a2318 !important;
+}
+
+body.dark .lang-select option {
+  background: #2a2318 !important;
+  color: rgba(240,232,216,0.85) !important;
+}
+
+body.dark .translate-langs {
+  background: #2a2318 !important;
+}
+
+body.dark .lang-label {
+  color: rgba(240,232,216,0.35) !important;
+}
+
+body.dark .lang-value {
+  color: rgba(240,232,216,0.85) !important;
+}
+
+body.dark .translate-arrow {
+  color: #f0b840 !important;
+}
+/* ══════════════════════════════════════════
+   MISSING DARK MODE — paste at bottom of globals.css
+   ══════════════════════════════════════════ */
+
+/* ── Quiz options & result ── */
+body.dark .quiz-option {
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.1) !important;
+  color: rgba(240,232,216,0.85) !important;
+}
+body.dark .quiz-option:hover:not(.correct):not(.wrong):not(.dimmed) {
+  border-color: var(--amber-dark) !important;
+  background: rgba(232,164,48,0.1) !important;
+}
+body.dark .quiz-option.correct {
+  background: rgba(74,124,89,0.2) !important;
+  border-color: #4a7c59 !important;
+  color: #6dba85 !important;
+}
+body.dark .quiz-option.wrong {
+  background: rgba(217,95,59,0.15) !important;
+  border-color: #d95f3b !important;
+  color: #e07055 !important;
+}
+body.dark .quiz-option.dimmed { opacity: 0.3 !important; }
+body.dark .quiz-explanation {
+  background: #2a2318 !important;
+  border-left-color: var(--amber-dark) !important;
+  color: rgba(240,232,216,0.85) !important;
+}
+body.dark .quiz-meta { color: rgba(240,232,216,0.4) !important; }
+body.dark .quiz-question { color: rgba(240,232,216,0.9) !important; }
+body.dark .quiz-setup h2 { color: rgba(240,232,216,0.9) !important; }
+body.dark .quiz-setup p { color: rgba(240,232,216,0.45) !important; }
+body.dark .quiz-loading h3 { color: rgba(240,232,216,0.9) !important; }
+body.dark .quiz-loading { color: rgba(240,232,216,0.45) !important; }
+body.dark .result-msg { color: rgba(240,232,216,0.55) !important; }
+body.dark .score-total { color: rgba(240,232,216,0.4) !important; }
+body.dark .result-item.correct { background: rgba(74,124,89,0.2) !important; color: #6dba85 !important; }
+body.dark .result-item.wrong { background: rgba(217,95,59,0.15) !important; color: #e07055 !important; }
+body.dark .quiz-result { background: var(--warm-white) !important; border-color: rgba(240,232,216,0.08) !important; }
+body.dark .fc-done { background: var(--warm-white) !important; border-color: rgba(240,232,216,0.08) !important; }
+body.dark .num-btn {
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.12) !important;
+  color: rgba(240,232,216,0.5) !important;
+}
+body.dark .num-btn:hover { border-color: var(--amber-dark) !important; color: var(--amber-dark) !important; }
+body.dark .num-btn.active { background: var(--amber) !important; color: #1a1207 !important; border-color: var(--amber) !important; }
+
+/* ── Flashcard nav buttons ── */
+body.dark .fc-nav-btn {
+  border-color: rgba(240,232,216,0.12) !important;
+  color: rgba(240,232,216,0.4) !important;
+}
+body.dark .fc-nav-btn:hover:not(:disabled) {
+  background: rgba(232,164,48,0.12) !important;
+  color: var(--amber-dark) !important;
+}
+body.dark .fc-dot { background: rgba(240,232,216,0.12) !important; }
+body.dark .fc-counter { color: rgba(240,232,216,0.5) !important; }
+body.dark .fc-progress-bar { background: rgba(240,232,216,0.08) !important; }
+body.dark .fc-no {
+  background: rgba(217,95,59,0.15) !important;
+  border-color: rgba(217,95,59,0.2) !important;
+  color: #e07055 !important;
+}
+body.dark .fc-yes {
+  background: rgba(74,124,89,0.2) !important;
+  border-color: rgba(74,124,89,0.2) !important;
+  color: #6dba85 !important;
+}
+body.dark .fc-setup p { color: rgba(240,232,216,0.5) !important; }
+body.dark .flashcard-back { background: #3a3228 !important; }
+body.dark .card-hint { color: rgba(240,232,216,0.25) !important; }
+body.dark .fc-done h2,
+body.dark .quiz-result h2 { color: rgba(240,232,216,0.9) !important; }
+body.dark .fc-done-btns .btn-secondary,
+body.dark .fc-done-btns .btn-amber { color: #1a1207 !important; }
+
+/* ── Notes page ── */
+body.dark .notes-stats {
+  background: var(--warm-white) !important;
+  border-color: rgba(240,232,216,0.08) !important;
+}
+body.dark .stat-pill {
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.08) !important;
+  color: rgba(240,232,216,0.55) !important;
+}
+body.dark .stat-pill strong { color: rgba(240,232,216,0.9) !important; }
+body.dark .note-highlight-text { color: rgba(240,232,216,0.65) !important; }
+body.dark .note-meta { color: rgba(240,232,216,0.35) !important; }
+body.dark .notes-book-filter {
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.12) !important;
+  color: rgba(240,232,216,0.8) !important;
+}
+body.dark .color-filter-btn {
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.12) !important;
+  color: rgba(240,232,216,0.6) !important;
+}
+body.dark .color-filter-btn:hover,
+body.dark .color-filter-btn.active,
+body.dark .group-toggle.active {
+  background: rgba(232,164,48,0.12) !important;
+  border-color: var(--amber-dark) !important;
+  color: var(--amber-dark) !important;
+}
+body.dark .notes-group-header {
+  color: rgba(240,232,216,0.9) !important;
+  border-color: rgba(240,232,216,0.1) !important;
+}
+body.dark .notes-empty { color: rgba(240,232,216,0.4) !important; }
+body.dark .notes-empty h3 { color: rgba(240,232,216,0.9) !important; }
+body.dark .notes-empty-icon { background: rgba(232,164,48,0.12) !important; }
+body.dark .notes-count { color: rgba(240,232,216,0.4) !important; }
+
+/* ── Scrollbar ── */
+body.dark ::-webkit-scrollbar-thumb { background: rgba(240,232,216,0.15); }
+body.dark ::-webkit-scrollbar-thumb:hover { background: rgba(240,232,216,0.25); }
+
+/* ── Paste at the very bottom of globals.css ── */
+
+/* Form labels visibility in dark mode */
+body.dark .form-group label {
+  color: rgba(240,232,216,0.65) !important;
+}
+
+/* User dropdown email */
+body.dark .user-dropdown .user-email,
+body.dark .user-dropdown p {
+  color: rgba(240,232,216,0.45) !important;
+}
+
+/* User dropdown name */
+body.dark .user-dropdown .user-name,
+body.dark .user-dropdown h4,
+body.dark .user-dropdown strong {
+  color: rgba(240,232,216,0.9) !important;
+}
+
+/* User dropdown background & border */
+body.dark .user-dropdown {
+  background: #221e18 !important;
+  border-color: rgba(240,232,216,0.1) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+}
+
+/* Sign out button */
+body.dark .signout-btn,
+body.dark .user-dropdown button {
+  color: #d95f3b !important;
+}
+
+body.dark .user-dropdown button:hover {
+  background: rgba(217,95,59,0.1) !important;
+}
+
+/* Dropdown divider line */
+body.dark .user-dropdown hr,
+body.dark .dropdown-divider {
+  border-color: rgba(240,232,216,0.08) !important;
+}
+
+/* Paste at bottom of globals.css */
+
+/* Note cards dark mode */
+body.dark .note-card {
+  background: #221e18 !important;
+  border-color: rgba(240,232,216,0.08) !important;
+}
+body.dark .note-highlight-text {
+  color: rgba(240,232,216,0.75) !important;
+}
+body.dark .note-text {
+  background: rgba(74,124,89,0.15) !important;
+  color: #6dba85 !important;
+}
+body.dark .note-meta,
+body.dark .note-book-name,
+body.dark .note-dot {
+  color: rgba(240,232,216,0.35) !important;
+}
+body.dark .notes-count {
+  color: rgba(240,232,216,0.4) !important;
+}
+body.dark .notes-title h1 {
+  color: rgba(240,232,216,0.9) !important;
+}
+/* ── Dark mode Auth fixes ── */
+body.dark .auth-page {
+  background: #1a1612 !important;
+}
+
+body.dark .auth-right {
+  background: #1a1612 !important;
+}
+
+body.dark .auth-card-header h2 {
+  color: rgba(240,232,216,0.9) !important;
+}
+
+body.dark .auth-card-header p {
+  color: rgba(240,232,216,0.45) !important;
+}
+
+body.dark .form-group label {
+  color: rgba(240,232,216,0.6) !important;
+}
+
+body.dark .input-wrap input {
+  background: #2a2318 !important;
+  color: rgba(240,232,216,0.85) !important;
+  border-color: rgba(240,232,216,0.12) !important;
+}
+
+body.dark .input-wrap input::placeholder {
+  color: rgba(240,232,216,0.25) !important;
+}
+
+body.dark .input-icon {
+  color: rgba(240,232,216,0.3) !important;
+}
+
+body.dark .pw-toggle {
+  color: rgba(240,232,216,0.35) !important;
+}
+
+body.dark .auth-switch {
+  color: rgba(240,232,216,0.45) !important;
+}
+
+body.dark .auth-switch button {
+  color: #f0b840 !important;
+}
+
+body.dark .auth-error {
+  background: rgba(217,95,59,0.15) !important;
+  border-color: rgba(217,95,59,0.3) !important;
+  color: #e07050 !important;
+}
+
+body.dark .auth-left {
+  background: #111009 !important;
+}
+
+
+/* ── LIGHT MODE: Quiz & Flashcard visibility fixes ──────────── */
+
+/* form-group labels */
+.form-group label {
+  color: rgba(26,18,7,0.7);
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* textarea / select / inputs */
+.quiz-textarea,
+.quiz-select {
+  color: var(--ink) !important;
+  background: var(--parchment) !important;
+}
+
+/* Number preset buttons — light mode */
+.num-btn {
+  color: rgba(26,18,7,0.65) !important;
+  background: var(--parchment) !important;
+  border-color: rgba(26,18,7,0.15) !important;
+}
+.num-btn:hover {
+  border-color: var(--amber) !important;
+  color: var(--amber-dark) !important;
+}
+.num-btn.active {
+  background: var(--amber) !important;
+  color: #fff !important;
+  border-color: var(--amber) !important;
+}
+
+/* Custom number input — light mode */
+.num-custom-input {
+  color: var(--ink) !important;
+  background: var(--parchment) !important;
+  border-color: rgba(26,18,7,0.15) !important;
+}
+.num-custom-input::placeholder {
+  color: rgba(26,18,7,0.32) !important;
+}
+
+/* Hint text */
+.num-hint {
+  color: rgba(26,18,7,0.45) !important;
+}
+
+/* Subtitle text inside setup cards */
+.quiz-setup p,
+.fc-setup p {
+  color: rgba(26,18,7,0.55) !important;
+}
+
+/* ── DARK MODE overrides keep working ───────────────────────── */
+body.dark .form-group label {
+  color: rgba(240,232,216,0.65) !important;
+}
+body.dark .quiz-textarea,
+body.dark .quiz-select {
+  color: var(--ink) !important;
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.12) !important;
+}
+body.dark .num-btn {
+  color: rgba(240,232,216,0.55) !important;
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.12) !important;
+}
+body.dark .num-btn:hover {
+  border-color: var(--amber-dark) !important;
+  color: var(--amber-dark) !important;
+}
+body.dark .num-btn.active {
+  background: var(--amber) !important;
+  color: #1a1207 !important;
+  border-color: var(--amber) !important;
+}
+body.dark .num-custom-input {
+  color: var(--ink) !important;
+  background: #2a2318 !important;
+  border-color: rgba(240,232,216,0.12) !important;
+}
+body.dark .num-custom-input::placeholder {
+  color: rgba(240,232,216,0.25) !important;
+}
+body.dark .num-hint {
+  color: rgba(240,232,216,0.32) !important;
+}
+body.dark .quiz-setup p,
+body.dark .fc-setup p {
+  color: rgba(240,232,216,0.45) !important;
+}
